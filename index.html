@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>神秘礼物🎃</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 右下角小圆球样式 */
+    .float-balls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .float-balls.show {
+      opacity: 1;
+    }
+    
+    .float-ball {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .float-ball:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .float-ball.music {
+      background-color: transparent;
+    }
+    
+    .float-ball.contact {
+      background-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="modal-backdrop" id="start-backdrop" aria-hidden="false">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="titlebar">
+          <span class="icon">🎃</span>
+          <span class="title" id="modal-title">神秘的礼物</span>
+        </div>
+        <div class="content">您有一份神秘的礼物，确定要打开吗？</div>
+        <div class="actions">
+          <button class="btn primary" id="confirm-btn" autofocus>确定</button>
+        </div>
+      </div>
+    </div>
+    <div id="popup-layer" aria-live="polite" aria-atomic="false"></div>
+    
+    <!-- 右下角的两个小圆球 -->
+    <div class="float-balls">
+      <a href="http://music.163.com/artist?id=100173159&userid=5114014653" target="_blank" class="float-ball music">
+        <span>音乐</span>
+      </a>
+      <a href="https://v.kuaishou.com/KHbmLII9" target="_blank" class="float-ball contact">
+        <span>联系</span>
+      </a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="auto">
+    <source src="https://sf5-hl-cdn-tos.douyinstatic.com/obj/ies-music/7499771397531503370.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="app.js"></script>
+  <script src="1.js"></script>
+</body>
+</html>
